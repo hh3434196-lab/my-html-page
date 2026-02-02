@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শায়লার জন্য 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#ff9aa2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-width:350px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+h2{color:#ff4d6d;}
+p{color:#444;}
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px;
+    transition:transform .2s;
+}
+#yesBtn{background:#ff4d6d;color:#fff;}
+#noBtn{background:#ccc;position:absolute;}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0)}
+    100%{transform:translateY(-120vh)}
+}
+
+/* Taunt bubble */
+.taunt{
+    position:absolute;
+    background:#ff4d6d;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    animation:fade 1.5s forwards;
+}
+@keyframes fade{
+    from{opacity:1}
+    to{opacity:0;transform:translateY(-20px)}
+}
+
+/* Gift */
+.gift{
+    font-size:80px;
+    cursor:pointer;
+    animation:shake 1s infinite;
+}
+@keyframes shake{
+    0%{transform:rotate(0)}
+    25%{transform:rotate(5deg)}
+    50%{transform:rotate(-5deg)}
+    75%{transform:rotate(5deg)}
+    100%{transform:rotate(0)}
+}
+.letter{
+    background:#fff0f5;
+    border-radius:15px;
+    padding:20px;
+    margin-top:15px;
+    animation:fadeIn 1s forwards;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(.9)}
+    to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_58f1a2e1cb.mp3">
+</audio>
+
+<div class="card" id="card">
+<h2 id="question">এই যে ম্যাডাম শায়লা 💖</h2>
+<p id="text">আমি তোমাকে কিছু জিজ্ঞেস করতে চাই… 🙈</p>
+<button id="yesBtn" onclick="nextQuestion()">হ্যাঁ 🥰</button>
+<button id="noBtn">না 🙄</button>
+</div>
+
+<script>
+const questions=[
+"তুমি কি আমাকে ভালোবাসো? 💖✨",
+"আমি কি তোমার জন্য স্পেশাল কেউ? 🌹",
+"তুমি কি আমাকে ভালোবাসো? 💖😌",
+"শায়লা, তুমি কি আমার ভ্যালেন্টাইন হবে? 🌹💖"
+];
+
+const taunts=[
+"এইটা কি করো 😏",
+"না বলা নিষেধ 😌",
+"হ্যাঁ চাপো জান 💖",
+"এই বাটন তোমার জন্য না 🙈"
+];
+
+let index=0;
+let noSize=1;
+const noBtn=document.getElementById("noBtn");
+
+function resetNo(){
+    noSize=1;
+    noBtn.style.transform="scale(1)";
+    noBtn.style.left="60%";
+    noBtn.style.top="70%";
+}
+
+function nextQuestion(){
+    index++;
+    if(index<questions.length){
+        document.getElementById("question").innerText=questions[index];
+        document.getElementById("text").innerText="ভেবে উত্তর দাও কিন্তু 😏";
+        resetNo();
+    }else{
+        showGift();
+    }
+}
+
+noBtn.addEventListener("mouseover",()=>{
+    // 📳 Mobile vibration
+    if(navigator.vibrate) navigator.vibrate(200);
+
+    // shrink
+    noSize-=0.1;
+    if(noSize<0.4) noSize=0.4;
+    noBtn.style.transform=`scale(${noSize})`;
+
+    // move
+    noBtn.style.left=Math.random()*220+"px";
+    noBtn.style.top=Math.random()*180+"px";
+
+    // taunt
+    showTaunt();
+});
+
+function showTaunt(){
+    const t=document.createElement("div");
+    t.className="taunt";
+    t.innerText=taunts[Math.floor(Math.random()*taunts.length)];
+    t.style.left=Math.random()*200+"px";
+    t.style.top=Math.random()*150+"px";
+    document.getElementById("card").appendChild(t);
+    setTimeout(()=>t.remove(),1500);
+}
+
+function showGift(){
+    document.getElementById("card").innerHTML=`
+    <h2>ইয়াহহহ! 🎉💖</h2>
+    <p>তোমার জন্য একটা উপহার আছে 🎁</p>
+    <div class="gift" onclick="openGift()">🎁</div>
+    <p>উপহারটায় চাপ দাও শায়লা 😍</p>`;
+}
+
+function openGift(){
+    document.getElementById("card").innerHTML=`
+    <h2>শুধু তোমার জন্য 💌</h2>
+    <div class="letter">
+        <p>
+        শায়লা,<br><br>
+        তুমি আমার জীবনের সবচেয়ে সুন্দর অনুভূতি।  
+        তোমার হাসি আমার সব ক্লান্তি মুছে দেয়,  
+        তোমার কণ্ঠ আমার মনকে শান্ত করে।  
+        <br><br>
+        আমি প্রতিশ্রুতি দিচ্ছি—  
+        সুখে, দুঃখে, রাগে আর ভালোবাসায়  
+        আমি সবসময় তোমার পাশেই থাকবো।  
+        <br><br>
+        এই ভালোবাসা কোনো বিশেষ দিনের জন্য না,  
+        এই ভালোবাসা প্রতিদিনের, চিরদিনের।  
+        <br><br>
+        আমি তোমাকে অনেক ভালোবাসি 💖  
+        </p>
+    </div>`;
+}
+
+// Floating hearts
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},450);
+</script>
+
+</body>
+</html>
